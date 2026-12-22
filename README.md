@@ -1,5 +1,5 @@
 # Ex.No:06 JavaScript Calculator
-## Date:
+## Date:09-1-2026
 ## AIM
 
 To design and develop a simple calculator using HTML, CSS, and JavaScript to perform basic arithmetic operations such as addition, subtraction, multiplication, and division.
@@ -19,15 +19,144 @@ To design and develop a simple calculator using HTML, CSS, and JavaScript to per
 
 ## PROGRAM
 
+```
+index.html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+
+    <div class="calculator">
+
+        <input type="text" id="display" readonly>
+
+        <br>
+
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="appendValue('/')">/</button>
+        <button onclick="appendValue('*')">*</button>
+        <button onclick="appendValue('-')">-</button>
+
+        <br>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('+')">+</button>
+
+        <br>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="calculate()">=</button>
+
+        <br>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('0')">0</button>
+
+        <br>
+
+        <button onclick="appendValue('.')">.</button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+style.css
+
+
+body {
+    font-family: Arial;
+    text-align: center;
+    background-color: lightgray;
+}
+
+.calculator {
+    width: 250px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: black;
+    border-radius: 10px;
+}
+
+input {
+    width: 95%;
+    height: 40px;
+    margin-bottom: 10px;
+    font-size: 20px;
+    text-align: right;
+}
+
+button {
+    width: 50px;
+    height: 45px;
+    margin: 3px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:active {
+    background-color: orange;
+}
+
+
+script.js
+
+
+function appendValue(value) {
+    document.getElementById("display").value += value;
+}
+
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+
+function calculate() {
+    let expression = document.getElementById("display").value;
+
+    try {
+        if (!/^[0-9+\-*/. ]+$/.test(expression)) {
+            throw new Error("Invalid");
+        }
+
+        let result = Function(
+            '"use strict"; return (' + expression + ')'
+        )();
+
+        if (!Number.isFinite(result)) {
+            throw new Error("Invalid");
+        }
+
+        document.getElementById("display").value = result;
+    }
+    catch (error) {
+        document.getElementById("display").value = "Error";
+    }
+}
+```
 
 
 ## OUTPUT
+<img width="1917" height="1020" alt="735441481-e04ee976-1784-46fd-9374-6bab11002156" src="https://github.com/user-attachments/assets/f7d491db-2447-4ea9-9bb4-cea309b4e072" />
+
+<img width="1911" height="1012" alt="735441710-9d6d32e9-9cdd-4743-9313-f89b5a6ca6bf" src="https://github.com/user-attachments/assets/6efc7aa4-a1e5-485e-9d71-c08732783225" />
 
 
 ## RESULT
 
 Thus, a JavaScript-based calculator was successfully designed and developed to perform basic arithmetic operations using HTML, CSS, and JavaScript.
 
-## RESULT
-
-Thus, a JavaScript-based calculator was successfully designed and developed to perform basic arithmetic operations using HTML, CSS, and JavaScript.
